@@ -8,7 +8,7 @@ A Playwright + TypeScript framework that tests three public apps from one config
 | `restful-booker` | `restful-booker-api` | Token auth, booking lifecycle, negative cases, schemas    |
 | `todomvc`        | `todomvc-ui`         | Add, edit, filter and clear todos                         |
 
-**Successful CI run:** _TODO: add the link after the first GitHub Actions run_
+**Successful CI run:** [all 30 tests, 22 December 2026](https://github.com/jagrutimachhi117/-qa-automation-assignment/actions/runs/50993083399)
 
 More detail: [flaky test triage](docs/TRIAGE.md) · [reliability](docs/RELIABILITY.md) ·
 [AI usage](docs/AI_USAGE.md)
