@@ -2,9 +2,9 @@
 
 Corrected spec: [`tests/triage/cart-price.spec.ts`](../tests/triage/cart-price.spec.ts)
 
-## What I saw when I ran it
+## What happened when it was run
 
-I ran the original spec three times (`--repeat-each=3`). "Add item" passed 3 of 3. "Checkout shows
+The original spec was run three times (`--repeat-each=3`). "Add item" passed 3 of 3. "Checkout shows
 correct price" **failed 3 of 3**, with a timeout waiting for `.inventory_item_price`.
 
 So there are two separate problems. The second test is broken every time, not flaky: Playwright
@@ -17,11 +17,11 @@ the author how they ran it. Sharing one page or a saved login between the tests 
 
 | #   | Problem                                                       | Why it causes flakiness or a misleading result                                                                                                                                                  |
 | --- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Test 2 relies on the login and cart from test 1               | Each test gets a new context, so test 2 has no session and no cart. It cannot pass alone, and it failed every time I ran it.                                                                    |
+| 1   | Test 2 relies on the login and cart from test 1               | Each test gets a new context, so test 2 has no session and no cart. It cannot pass alone, and it failed in every run.                                                                           |
 | 2   | `cartCount` is shared, and test 2 asserts it                  | Test 2 checks a number saved by test 1, not the page, so it proves nothing about the cart. In a new worker process it is `undefined`.                                                           |
 | 3   | `serial` mode                                                 | It hides the dependency instead of removing it. If test 1 fails, test 2 is skipped, so one failure hides another. It also blocks parallel runs.                                                 |
 | 4   | `waitForTimeout(3000)`                                        | A guess about speed. It is wasted time when the app is fast and does not wait for the thing we need when it is slow.                                                                            |
-| 5   | `.count()` followed by `expect(cartCount).toBe(1)`            | `count()` reads once and does not wait, so it can run before the badge appears. It also counts badge _elements_, not items: with two items in the cart I still got 1.                           |
+| 5   | `.count()` followed by `expect(cartCount).toBe(1)`            | `count()` reads once and does not wait, so it can run before the badge appears. It also counts badge _elements_, not items: with two items in the cart it still returns 1.                      |
 | 6   | `click({ force: true })`                                      | Skips the checks that a user could really click the button, so the test can pass when the button is covered or disabled.                                                                        |
 | 7   | Nothing is checked after clicking Checkout                    | The test is named "checkout shows correct price", but it would pass if the button did nothing.                                                                                                  |
 | 8   | XPath by position, `div[1]//button`                           | It means "whichever product is first". A new product or sort order silently changes what is tested, and then the price check fails for an unrelated reason.                                     |

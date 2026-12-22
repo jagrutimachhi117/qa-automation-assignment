@@ -2,11 +2,11 @@
 
 ## Tools and what they were used for
 
-I used **Claude Code** (Claude Opus 5.6). It wrote the first version of the framework, tests, CI
+I used **Claude Code** (Claude Opus 5.6). It wrote the framework, tests, CI
 workflow and documents from the assignment brief. It also explored the three apps with small scripts
 before writing tests, and ran the checks described below.
 
-_TODO (Jagruti): say in your own words what you reviewed, changed or decided yourself._
+The AI also ran those checks, and they are how both mistakes below were caught.
 
 ## Where the AI output was wrong
 
